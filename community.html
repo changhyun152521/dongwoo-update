@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>커뮤니티 - 신동우와물화탐구</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="community.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase SDK v8 (CDN 방식) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="firebase-config.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">신동우와물화탐구</span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="about.html" class="nav-link">선생님소개</a></li>
+                        <li><a href="notice.html" class="nav-link">공지사항</a></li>
+                        <li><a href="materials.html" class="nav-link">수업자료</a></li>
+                        <li><a href="community.html" class="nav-link active">커뮤니티</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn-login" id="loginBtn">로그인</button>
+                    <button class="btn-signup" id="signupBtn">회원가입</button>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <span class="user-name" id="userName"></span>
+                        <button class="btn-logout" id="logoutBtn">로그아웃</button>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Community Section -->
+    <section class="community-section">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="community-hero">
+                <div class="hero-icon">💬</div>
+                <h1 class="hero-title">신동우 선생님께</h1>
+                <h2 class="hero-subtitle">하고 싶은 말</h2>
+                <p class="hero-description">자유롭게 의견과 감사를 남겨주세요</p>
+            </div>
+
+            <!-- Main Content -->
+            <main class="community-main">
+                <!-- Guestbook Form Section -->
+                <section class="form-section">
+                    <div class="section-label">WRITE MESSAGE</div>
+                    <h2 class="section-title">글 남기기</h2>
+                    <form id="guestbookForm" class="guestbook-form">
+                        <div id="loginRequiredMessage" class="login-required-message" style="display: none;">
+                            <p>로그인이 필요합니다. 로그인 후 방명록을 작성할 수 있습니다.</p>
+                            <button type="button" id="loginFromFormBtn" class="login-prompt-btn">로그인하기</button>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group form-group-name">
+                                <label for="authorName">이름</label>
+                                <input type="text" id="authorName" placeholder="" required readonly>
+                            </div>
+                            <div class="form-group form-group-message">
+                                <label for="message">하고 싶은 말</label>
+                                <div class="message-input-wrapper">
+                                    <textarea id="message" rows="3" placeholder="하고 싶은 말을 자유롭게 적어주세요..." required></textarea>
+                                    <button type="submit" class="submit-btn">작성</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Guestbook List Section -->
+                <section class="list-section">
+                    <div class="section-label">GUESTBOOK</div>
+                    <h2 class="section-title">방명록</h2>
+                    <div id="guestbookList" class="guestbook-list">
+                        <!-- 방명록 항목들이 여기에 동적으로 추가됩니다 -->
+                    </div>
+                    <div id="emptyState" class="empty-state">
+                        <p>아직 방명록이 없습니다.<br>첫 번째 방명록을 남겨보세요! ✨</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeLoginModal">&times;</span>
+            <h2>로그인</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">이메일</label>
+                    <div class="email-input-wrapper">
+                        <input type="text" id="loginEmail" name="email" placeholder="아이디를 입력하세요" required>
+                        <span class="email-suffix">@dongwoo.com</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">비밀번호</label>
+                    <input type="password" id="loginPassword" name="password" placeholder="비밀번호를 입력하세요" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">로그인</button>
+            </form>
+            <p class="modal-switch">
+                계정이 없으신가요? <a href="#" id="switchToSignup">회원가입</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeSignupModal">&times;</span>
+            <h2>회원가입</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupEmail">이메일</label>
+                    <div class="email-input-wrapper">
+                        <input type="text" id="signupEmail" name="email" placeholder="아이디를 입력하세요" required>
+                        <span class="email-suffix">@dongwoo.com</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">비밀번호</label>
+                    <input type="password" id="signupPassword" name="password" placeholder="비밀번호를 입력하세요 (6자 이상)" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="signupPasswordConfirm">비밀번호 확인</label>
+                    <input type="password" id="signupPasswordConfirm" name="passwordConfirm" placeholder="비밀번호를 다시 입력하세요" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="signupName">이름</label>
+                    <input type="text" id="signupName" name="name" placeholder="이름을 입력하세요" required>
+                </div>
+                <!-- 관리자 계정 생성은 불가능합니다 -->
+                <button type="submit" class="btn btn-primary btn-full">회원가입</button>
+            </form>
+            <p class="modal-switch">
+                이미 계정이 있으신가요? <a href="#" id="switchToLogin">로그인</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+    <script src="community.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신동우 - 과학 강사</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase SDK v8 (CDN 방식) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="firebase-config.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">신동우와물화탐구</span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="about.html" class="nav-link">선생님소개</a></li>
+                        <li><a href="notice.html" class="nav-link">공지사항</a></li>
+                        <li><a href="materials.html" class="nav-link">수업자료</a></li>
+                        <li><a href="community.html" class="nav-link">커뮤니티</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn-login" id="loginBtn">로그인</button>
+                    <button class="btn-signup" id="signupBtn">회원가입</button>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <span class="user-name" id="userName"></span>
+                        <button class="btn-logout" id="logoutBtn">로그아웃</button>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <p class="hero-greeting">과학을 가르치는</p>
+                    <h1 class="hero-name">과학강사 <span class="name-highlight">신동우</span>입니다</h1>
+                    <p class="hero-title">신동우와물화탐구</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">수업 문의</a>
+                        <a href="#portfolio" class="btn btn-secondary">수업 소개</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-placeholder">
+                        <img src="KakaoTalk_20251125_015831507.jpg" alt="신동우 과학 강사" class="profile-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <img src="KakaoTalk_20251125_015736473.jpg" alt="신동우 과학 강사" class="profile-image">
+                    </div>
+                </div>
+                <div class="about-info">
+                    <h2 class="section-title">전문 과학 강사입니다</h2>
+                    <p class="about-description">
+                        과학의 원리를 쉽고 재미있게 전달하는 것을 목표로 합니다. 
+                        학생들이 과학을 단순 암기가 아닌 이해와 탐구의 즐거움으로 느낄 수 있도록 
+                        체계적이고 실험 중심의 수업을 진행합니다. 인천광역시 구월동에서 
+                        중등 및 고등 과학 수업을 담당하고 있습니다.
+                    </p>
+                    <div class="personal-info">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>이름</h4>
+                                <p>신동우</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>학력</h4>
+                                <p>성균관대학교 화생명공학과</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>전화번호</h4>
+                                <p>010-8628-1267</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>위치</h4>
+                                <p>인천광역시 구월동 유투엠</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn btn-primary">수업 문의하기</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="services-header">
+                <div class="services-text">
+                    <h2 class="section-title">제 수업</h2>
+                    <p class="section-description">
+                        체계적인 커리큘럼과 실험 중심의 수업으로 학생들의 과학적 사고력을 향상시킵니다. 
+                        개별 맞춤형 지도와 이해도 확인을 통해 학습 효과를 극대화합니다.
+                    </p>
+                </div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="service-title">중등 과학</h3>
+                    <p class="service-description">
+                        중학교 과학 전 과정을 체계적으로 학습하며, 실험과 관찰을 통한 이해 중심 수업을 진행합니다.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3 class="service-title">고등 과학</h3>
+                    <p class="service-description">
+                        물리, 화학, 생명과학, 지구과학 등 고등학교 과학 과목을 심화 학습하며 대입을 준비합니다.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3 class="service-title">실험 수업</h3>
+                    <p class="service-description">
+                        직접 실험을 통해 과학 원리를 체험하고 이해하는 실험 중심의 수업을 제공합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="services-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2 class="section-title">시그니쳐 강좌</h2>
+            <p class="section-description">
+                다양한 과학 주제와 실험을 통해 학생들이 과학의 즐거움을 발견할 수 있도록 합니다.
+            </p>
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">전체</button>
+                <button class="filter-btn" data-filter="physics">물리</button>
+                <button class="filter-btn" data-filter="chemistry">화학</button>
+                <button class="filter-btn" data-filter="biology">생명과학</button>
+                <button class="filter-btn" data-filter="earth">지구과학</button>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-category="physics">
+                    <div class="portfolio-image">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>역학 실험</h3>
+                        <p>힘과 운동의 원리</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="chemistry">
+                    <div class="portfolio-image">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>화학 반응</h3>
+                        <p>산과 염기의 중화 반응</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="biology">
+                    <div class="portfolio-image">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>세포 구조</h3>
+                        <p>생물의 기본 단위</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="earth">
+                    <div class="portfolio-image">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>지구 시스템</h3>
+                        <p>대기와 해양의 순환</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="physics">
+                    <div class="portfolio-image">
+                        <i class="fas fa-wave-square"></i>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>파동과 진동</h3>
+                        <p>소리와 빛의 성질</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="chemistry">
+                    <div class="portfolio-image">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <h3>에너지 변화</h3>
+                        <p>화학 반응과 열</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">수업 문의</h2>
+            <p class="section-description">
+                과학 수업에 관심이 있으시다면 언제든지 연락주세요.
+            </p>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>전화번호</h3>
+                            <p>010-8628-1267</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>위치</h3>
+                            <p>인천광역시 구월동 유투엠</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>수업 시간</h3>
+                            <p>평일: 오후 2시 - 9시</p>
+                            <p>주말: 오전 10시 - 오후 6시</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 신동우 과학 강사. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeLoginModal">&times;</span>
+            <h2>로그인</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">이메일</label>
+                    <div class="email-input-wrapper">
+                        <input type="text" id="loginEmail" name="email" placeholder="아이디를 입력하세요" required>
+                        <span class="email-suffix">@dongwoo.com</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">비밀번호</label>
+                    <input type="password" id="loginPassword" name="password" placeholder="비밀번호를 입력하세요" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">로그인</button>
+            </form>
+            <p class="modal-switch">
+                계정이 없으신가요? <a href="#" id="switchToSignup">회원가입</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeSignupModal">&times;</span>
+            <h2>회원가입</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupEmail">이메일</label>
+                    <div class="email-input-wrapper">
+                        <input type="text" id="signupEmail" name="email" placeholder="아이디를 입력하세요" required>
+                        <span class="email-suffix">@dongwoo.com</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">비밀번호</label>
+                    <input type="password" id="signupPassword" name="password" placeholder="비밀번호를 입력하세요 (6자 이상)" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="signupPasswordConfirm">비밀번호 확인</label>
+                    <input type="password" id="signupPasswordConfirm" name="passwordConfirm" placeholder="비밀번호를 다시 입력하세요" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="signupName">이름</label>
+                    <input type="text" id="signupName" name="name" placeholder="이름을 입력하세요" required>
+                </div>
+                <!-- 관리자 계정 생성은 불가능합니다 -->
+                <button type="submit" class="btn btn-primary btn-full">회원가입</button>
+            </form>
+            <p class="modal-switch">
+                이미 계정이 있으신가요? <a href="#" id="switchToLogin">로그인</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

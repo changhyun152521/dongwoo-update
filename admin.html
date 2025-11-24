@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관리자 페이지 - 신동우와물화탐구</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase SDK v8 (CDN 방식) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="firebase-config.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">신동우와물화탐구</span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="about.html" class="nav-link">선생님소개</a></li>
+                        <li><a href="notice.html" class="nav-link">공지사항</a></li>
+                        <li><a href="materials.html" class="nav-link">수업자료</a></li>
+                        <li><a href="community.html" class="nav-link">커뮤니티</a></li>
+                        <li><a href="admin.html" class="nav-link">관리자</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <span class="user-name" id="userName"></span>
+                        <button class="btn-logout" id="logoutBtn">로그아웃</button>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Section -->
+    <section class="admin-section">
+        <div class="container">
+            <div class="admin-header">
+                <h1 class="admin-title">
+                    <i class="fas fa-user-shield admin-icon"></i>
+                    <span>관리자 페이지</span>
+                </h1>
+                <div class="admin-warning" id="adminWarning" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>관리자 권한이 필요합니다.</p>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="users">
+                    <i class="fas fa-users"></i> 회원 관리
+                </button>
+                <button class="admin-tab" data-tab="notices">
+                    <i class="fas fa-bullhorn"></i> 공지사항 관리
+                </button>
+                <button class="admin-tab" data-tab="materials">
+                    <i class="fas fa-book"></i> 수업자료 관리
+                </button>
+                <button class="admin-tab" data-tab="guestbooks">
+                    <i class="fas fa-comments"></i> 방명록 관리
+                </button>
+            </div>
+
+            <!-- Users Tab -->
+            <div class="admin-tab-content active" id="usersTab">
+                <div class="admin-content-header">
+                    <h2>회원 목록</h2>
+                    <div class="admin-stats">
+                        <span>총 회원 수: <strong id="totalUsers">0</strong>명</span>
+                        <span>관리자: <strong id="totalAdmins">0</strong>명</span>
+                    </div>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>이메일</th>
+                                <th>이름</th>
+                                <th>권한</th>
+                                <th>관리</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersList">
+                            <!-- 회원 목록이 여기에 동적으로 추가됩니다 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Notices Tab -->
+            <div class="admin-tab-content" id="noticesTab">
+                <div class="admin-content-header">
+                    <h2>공지사항 관리</h2>
+                    <div class="admin-stats">
+                        <span>총 게시글: <strong id="totalNotices">0</strong>개</span>
+                    </div>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>제목</th>
+                                <th>작성자</th>
+                                <th>일시</th>
+                                <th>조회수</th>
+                                <th>관리</th>
+                            </tr>
+                        </thead>
+                        <tbody id="noticesList">
+                            <!-- 공지사항 목록이 여기에 동적으로 추가됩니다 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Materials Tab -->
+            <div class="admin-tab-content" id="materialsTab">
+                <div class="admin-content-header">
+                    <h2>수업자료 관리</h2>
+                    <div class="admin-stats">
+                        <span>총 게시글: <strong id="totalMaterials">0</strong>개</span>
+                    </div>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>제목</th>
+                                <th>작성자</th>
+                                <th>일시</th>
+                                <th>조회수</th>
+                                <th>관리</th>
+                            </tr>
+                        </thead>
+                        <tbody id="materialsList">
+                            <!-- 수업자료 목록이 여기에 동적으로 추가됩니다 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Guestbooks Tab -->
+            <div class="admin-tab-content" id="guestbooksTab">
+                <div class="admin-content-header">
+                    <h2>방명록 관리</h2>
+                    <div class="admin-stats">
+                        <span>총 방명록: <strong id="totalGuestbooks">0</strong>개</span>
+                    </div>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>작성자</th>
+                                <th>내용</th>
+                                <th>일시</th>
+                                <th>관리</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guestbooksList">
+                            <!-- 방명록 목록이 여기에 동적으로 추가됩니다 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeDeleteModal">&times;</span>
+            <h2>삭제 확인</h2>
+            <p id="deleteMessage">정말 삭제하시겠습니까?</p>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="cancelDelete">취소</button>
+                <button type="button" class="btn btn-danger" id="confirmDelete">삭제</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Modal -->
+    <div class="modal" id="viewModal">
+        <div class="modal-content modal-large">
+            <span class="modal-close" id="closeViewModal">&times;</span>
+            <div class="view-header">
+                <h2 id="viewTitle"></h2>
+                <div class="view-meta">
+                    <span id="viewAuthor"></span>
+                    <span id="viewDate"></span>
+                    <span id="viewViews"></span>
+                </div>
+            </div>
+            <div class="view-content" id="viewContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
+

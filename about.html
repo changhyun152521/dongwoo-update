@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>선생님소개 - 신동우 과학 강사</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase SDK v8 (CDN 방식) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="firebase-config.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">신동우와물화탐구</span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html#about" class="nav-link active">선생님소개</a></li>
+                        <li><a href="index.html#notice" class="nav-link">공지사항</a></li>
+                        <li><a href="materials.html" class="nav-link">수업자료</a></li>
+                        <li><a href="community.html" class="nav-link">커뮤니티</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn-login" id="loginBtn">로그인</button>
+                    <button class="btn-signup" id="signupBtn">회원가입</button>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <span class="user-name" id="userName"></span>
+                        <button class="btn-logout" id="logoutBtn">로그아웃</button>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Page Section -->
+    <section class="about-page">
+        <div class="container">
+            <div class="about-page-wrapper">
+                <div class="about-page-content">
+                <div class="name-section">
+                    <h1 class="name-title">
+                        <span class="name-highlight">신동우</span> / 과학 강사
+                    </h1>
+                </div>
+                    
+                    <div class="introduction">
+                        <p>
+                            과학의 원리를 쉽고 재미있게 전달하는 것을 목표로 하는 전문 과학 강사입니다. 
+                            학생들이 과학을 단순 암기가 아닌 이해와 탐구의 즐거움으로 느낄 수 있도록 
+                            체계적이고 실험 중심의 수업을 진행합니다. 문제 해결 능력과 팀워크를 중시하며, 
+                            새로운 도전과 협업에 열려있습니다. 인천광역시 구월동에서 중등 및 고등 과학 수업을 
+                            담당하고 있으며, 학생들의 과학적 사고력 향상과 학습 동기 부여에 힘쓰고 있습니다.
+                        </p>
+                    </div>
+
+                    <div class="skills-section">
+                        <h2 class="section-heading">SKILLS</h2>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <div class="skill-icon-wrapper">
+                                    <i class="fas fa-flask"></i>
+                                </div>
+                                <span class="skill-name">중등 과학</span>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon-wrapper">
+                                    <i class="fas fa-atom"></i>
+                                </div>
+                                <span class="skill-name">고등 과학</span>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon-wrapper">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <span class="skill-name">물리학</span>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon-wrapper">
+                                    <i class="fas fa-vial"></i>
+                                </div>
+                                <span class="skill-name">화학</span>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon-wrapper">
+                                    <i class="fas fa-dna"></i>
+                                </div>
+                                <span class="skill-name">생명과학</span>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon-wrapper">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+                                <span class="skill-name">지구과학</span>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon-wrapper">
+                                    <i class="fas fa-microscope"></i>
+                                </div>
+                                <span class="skill-name">실험 수업</span>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon-wrapper">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <span class="skill-name">개별 맞춤 지도</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="career-section">
+                        <h2 class="section-heading">CAREER</h2>
+                        <ul class="career-list">
+                            <li>인천광역시 구월동 과학 강사</li>
+                            <li>중등 및 고등 과학 수업 담당</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="profile-image-section">
+                    <div class="profile-photo">
+                        <img src="KakaoTalk_20251125_015736473.jpg" alt="신동우 과학 강사">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeLoginModal">&times;</span>
+            <h2>로그인</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">이메일</label>
+                    <div class="email-input-wrapper">
+                        <input type="text" id="loginEmail" name="email" placeholder="아이디를 입력하세요" required>
+                        <span class="email-suffix">@dongwoo.com</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">비밀번호</label>
+                    <input type="password" id="loginPassword" name="password" placeholder="비밀번호를 입력하세요" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">로그인</button>
+            </form>
+            <p class="modal-switch">
+                계정이 없으신가요? <a href="#" id="switchToSignup">회원가입</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeSignupModal">&times;</span>
+            <h2>회원가입</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupEmail">이메일</label>
+                    <div class="email-input-wrapper">
+                        <input type="text" id="signupEmail" name="email" placeholder="아이디를 입력하세요" required>
+                        <span class="email-suffix">@dongwoo.com</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">비밀번호</label>
+                    <input type="password" id="signupPassword" name="password" placeholder="비밀번호를 입력하세요 (6자 이상)" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="signupPasswordConfirm">비밀번호 확인</label>
+                    <input type="password" id="signupPasswordConfirm" name="passwordConfirm" placeholder="비밀번호를 다시 입력하세요" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="signupName">이름</label>
+                    <input type="text" id="signupName" name="name" placeholder="이름을 입력하세요" required>
+                </div>
+                <!-- 관리자 계정 생성은 불가능합니다 -->
+                <button type="submit" class="btn btn-primary btn-full">회원가입</button>
+            </form>
+            <p class="modal-switch">
+                이미 계정이 있으신가요? <a href="#" id="switchToLogin">로그인</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Scroll animations for about page
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe sections
+            document.querySelectorAll('.skills-section, .career-section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
