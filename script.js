@@ -118,28 +118,83 @@ window.addEventListener('scroll', () => {
     lastScroll = currentScroll;
 });
 
-// Intersection Observer for Fade-in Animations
+// Intersection Observer for Fade-in Animations with Stagger Effect
 const observerOptions = {
     threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
+    rootMargin: '0px 0px -100px 0px'
 };
 
 const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+    entries.forEach((entry, index) => {
         if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
+            setTimeout(() => {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0) scale(1)';
+                entry.target.classList.add('animate-in');
+            }, index * 100); // Stagger animation
         }
     });
 }, observerOptions);
 
-// Observe service cards and portfolio items
-document.querySelectorAll('.service-card, .portfolio-item, .contact-item').forEach(item => {
+// Observe service cards with stagger
+document.querySelectorAll('.service-card').forEach((item, index) => {
     item.style.opacity = '0';
-    item.style.transform = 'translateY(20px)';
+    item.style.transform = 'translateY(30px) scale(0.95)';
+    item.style.transition = 'opacity 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    observer.observe(item);
+});
+
+// Observe portfolio items with stagger
+document.querySelectorAll('.portfolio-item').forEach((item, index) => {
+    item.style.opacity = '0';
+    item.style.transform = 'translateY(30px) scale(0.95)';
+    item.style.transition = 'opacity 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    observer.observe(item);
+});
+
+// Observe contact items with stagger
+document.querySelectorAll('.contact-item').forEach((item, index) => {
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-30px)';
+    item.style.transition = 'opacity 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    observer.observe(item);
+});
+
+// Observe info cards with stagger
+document.querySelectorAll('.info-card').forEach((item, index) => {
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-20px)';
     item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
     observer.observe(item);
 });
+
+// Observe about section elements
+const aboutObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateX(0)';
+        }
+    });
+}, { threshold: 0.2 });
+
+// Observe about image and text
+const aboutImage = document.querySelector('.about-image');
+const aboutInfo = document.querySelector('.about-info');
+
+if (aboutImage) {
+    aboutImage.style.opacity = '0';
+    aboutImage.style.transform = 'translateX(-50px)';
+    aboutImage.style.transition = 'opacity 1s ease, transform 1s ease';
+    aboutObserver.observe(aboutImage);
+}
+
+if (aboutInfo) {
+    aboutInfo.style.opacity = '0';
+    aboutInfo.style.transform = 'translateX(50px)';
+    aboutInfo.style.transition = 'opacity 1s ease, transform 1s ease';
+    aboutObserver.observe(aboutInfo);
+}
 
 // Form Validation (if contact form is added later)
 function validatePhone(phone) {
